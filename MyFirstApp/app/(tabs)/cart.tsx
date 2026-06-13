@@ -6,7 +6,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 const Stack = createStackNavigator();
 
-// ─── Cart Screen ─────────────────────────────────────────────────────────────
+//Cart
 function CartScreen({ navigation }: any) {
   const [note, setNote] = useState('');
   const [saved, setSaved] = useState<{ note: string; time: string } | null>(null);
@@ -68,7 +68,7 @@ function CartScreen({ navigation }: any) {
   );
 }
 
-// ─── Order Summary Screen ────────────────────────────────────────────────────
+//Order Summary
 function OrderSummaryScreen({ navigation }: any) {
   return (
     <View style={styles.container}>
@@ -92,7 +92,7 @@ function OrderSummaryScreen({ navigation }: any) {
   );
 }
 
-// ─── App ─────────────────────────────────────────────────────────────────────
+//App
 export default function App() {
   return (
     <NavigationIndependentTree>
@@ -131,7 +131,7 @@ export default function App() {
   );
 }
 
-// ─── Styles ──────────────────────────────────────────────────────────────────
+//Styles
 const styles = StyleSheet.create({
   container: {
     flex: 1,

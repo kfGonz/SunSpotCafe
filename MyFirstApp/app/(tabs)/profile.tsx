@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack } from 'expo-router';
 
-// ─── Profile Screen ───────────────────────────────────────────────────────────
+//Profile
 export default function ProfileScreen() {
   const [name, setName] = useState('');
   const [editName, setEditName] = useState('');
@@ -90,7 +90,7 @@ export default function ProfileScreen() {
   );
 }
 
-// ─── Styles ──────────────────────────────────────────────────────────────────
+//Styles
 const styles = StyleSheet.create({
   heading: {
     fontSize: 12,
