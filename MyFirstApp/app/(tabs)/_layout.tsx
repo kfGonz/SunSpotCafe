@@ -6,12 +6,12 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#000',
-        tabBarInactiveTintColor: '#999',
+        tabBarActiveTintColor: '#ff8e00',
+        tabBarInactiveTintColor: '#2729457e',
         tabBarStyle: {
-          backgroundColor: '#fff',
-          borderTopWidth: 1,
-          borderTopColor: '#000',
+          backgroundColor: '#ffedd4',
+          borderTopWidth: 0.5,
+          borderTopColor: '#2b2f6435',
           elevation: 0,
         },
         headerShown: false,

@@ -26,32 +26,32 @@
     {
       "id": 1,
       "shopId": 1,
-      "shop": "Uji Matcha House",
+      "shop": "Habitat Coffee",
       "category": "Latte",
-      "name": "Ceremonial Matcha Latte",
-      "price": 180,
+      "name": "Lyndsay's Spanish Latte",
+      "price": 165,
       "description": "Stone-ground Uji matcha whisked with steamed oat milk. Smooth, earthy, lightly sweet.",
       "ingredients": ["Uji matcha", "Oat milk", "Honey"]
     },
     {
       "id": 2,
       "shopId": 1,
-      "shop": "Uji Matcha House",
-      "category": "Pure",
-      "name": "Usucha",
+      "shop": "Habitat Coffee",
+      "category": "Espresso",
+      "name": "Classic Espresso",
       "price": 150,
-      "description": "Traditional thin matcha prepared with hot water. For purists who want the real taste.",
-      "ingredients": ["Ceremonial grade matcha", "Hot water"]
+      "description": "Traditional natural brew prepared with hot water. For purists who want the real taste.",
+      "ingredients": ["Ceremonial grade Coffee", "Hot water"]
     },
     {
       "id": 3,
       "shopId": 2,
       "shop": "Kyoto Greens",
       "category": "Frappe",
-      "name": "Iced Matcha Frappe",
+      "name": "Iced Choco Frappe",
       "price": 195,
-      "description": "Blended iced matcha with milk and light sweetness. Best for hot afternoons.",
-      "ingredients": ["Culinary matcha", "Milk", "Ice", "Vanilla syrup"]
+      "description": "Blended iced chocolate with milk and light sweetness. Best for hot afternoons.",
+      "ingredients": ["Culinary Chocolate", "Milk", "Ice", "Vanilla syrup"]
     },
     {
       "id": 4,

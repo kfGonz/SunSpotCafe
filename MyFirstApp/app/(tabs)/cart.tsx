@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NavigationIndependentTree } from '@react-navigation/native';
@@ -32,7 +32,7 @@ function CartScreen({ navigation }: any) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>[ screen ]</Text>
+      <Text style={styles.label}>------⦿------</Text>
       <Text style={styles.title}>CART</Text>
       <Text style={styles.subtitle}>order notes only — items not wired yet</Text>
 
@@ -99,17 +99,28 @@ export default function App() {
       <Stack.Navigator
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#fff',
-            borderBottomWidth: 1,
-            borderBottomColor: '#000',
+            backgroundColor: '#ffedd4',
+            borderBottomWidth: 0,
+            borderBottomColor: '#fff',
             elevation: 0,
             shadowOpacity: 0,
           },
-          headerTintColor: '#000',
+          headerTintColor: '#272945d4',
           headerTitleStyle: { fontWeight: '400', letterSpacing: 2, fontSize: 13 },
         }}
       >
-        <Stack.Screen name="Cart" component={CartScreen} options={{ title: 'CART' }} />
+        <Stack.Screen
+          name="Menu"
+          component={CartScreen}
+          options={{
+            headerTitle: () => (
+              <Image
+                source={require('../../assets/images/LogoSun.png')}
+                style={{ width: 120, height: 40, resizeMode: 'contain' }}
+              />
+            ),
+          }}
+        />
         <Stack.Screen
           name="OrderSummary"
           component={OrderSummaryScreen}
@@ -125,20 +136,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   label: {
     fontSize: 11,
-    color: '#999',
+    color: '#ff8e00',
     letterSpacing: 1,
     marginBottom: 6,
     textTransform: 'lowercase',
   },
   title: {
     fontSize: 28,
-    fontWeight: '300',
+    fontWeight: '500',
     letterSpacing: 4,
-    color: '#000',
+    color: '#272945d4',
     marginBottom: 4,
   },
   subtitle: {
@@ -159,17 +170,19 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: '#27294566',
+    borderRadius: 8,
     padding: 12,
     fontSize: 14,
     marginBottom: 12,
     color: '#000',
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   button: {
-    borderWidth: 1,
-    borderColor: '#000',
-    backgroundColor: '#000',
+    borderWidth: 0,
+    borderColor: '#272945d4',
+    borderRadius: 15,
+    backgroundColor: '#ff8e00',
     paddingVertical: 12,
     alignItems: 'center',
   },
@@ -180,7 +193,10 @@ const styles = StyleSheet.create({
     textTransform: 'lowercase',
   },
   outlineButton: {
-    backgroundColor: '#fff',
+    backgroundColor: '#ffffff88',
+    borderWidth: 0.5,
+    borderColor: '#27294566',
+    borderRadius: 15,
     marginTop: 24,
   },
   outlineButtonText: {

@@ -1,10 +1,11 @@
-import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import { NavigationIndependentTree } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { API_BASE } from '../../constants/api';
 
-// ─── Types ───────────────────────────────────────────────────────────────────
+
+//Types
 type MenuItem = {
   id: string;
   category: string;
@@ -15,7 +16,7 @@ type MenuItem = {
 
 const Stack = createStackNavigator();
 
-// ─── Home Screen ─────────────────────────────────────────────────────────────
+//Home
 function HomeScreen({ navigation }: any) {
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -68,13 +69,22 @@ function HomeScreen({ navigation }: any) {
   }
 
   return (
+    
     <View style={styles.container}>
+     
       <View style={styles.headerBlock}>
-        <Text style={styles.label}>[ screen ]</Text>
-        <Text style={styles.heading}>MENU</Text>
-        <Text style={styles.subheading}>{menuItems.length} items loaded</Text>
-      </View>
-
+  <Text style={styles.label}>-------⦿-------</Text>
+  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+    
+    <Text style={styles.heading}>MENU</Text>
+     
+  </View>
+  
+  <Text style={styles.subheading}>{menuItems.length} items loaded</Text>
+</View>
+      <View style={{ alignItems: 'center', paddingVertical: 10 }}>
+  <Text style={styles.mainDesc}>Choose your drink</Text>
+</View>
       <FlatList
         data={menuItems}
         keyExtractor={(item) => item.id}
@@ -98,7 +108,7 @@ function HomeScreen({ navigation }: any) {
   );
 }
 
-// ─── Detail Screen ───────────────────────────────────────────────────────────
+//Detail
 function DetailScreen({ route, navigation }: any) {
   const { coffee } = route.params;
 
@@ -129,24 +139,35 @@ function DetailScreen({ route, navigation }: any) {
   );
 }
 
-// ─── App ─────────────────────────────────────────────────────────────────────
+//App
 export default function App() {
   return (
     <NavigationIndependentTree>
       <Stack.Navigator
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#fff',
-            borderBottomWidth: 1,
-            borderBottomColor: '#000',
+            backgroundColor: '#ffedd4',
+            borderBottomWidth: 0,
+            borderBottomColor: '#222453',
             elevation: 0,
             shadowOpacity: 0,
           },
-          headerTintColor: '#000',
+          headerTintColor: '#ff8e00',
           headerTitleStyle: { fontWeight: '400', letterSpacing: 2, fontSize: 13 },
         }}
       >
-        <Stack.Screen name="Menu" component={HomeScreen} options={{ title: 'MENU' }} />
+        <Stack.Screen
+  name="Menu"
+  component={HomeScreen}
+  options={{
+    headerTitle: () => (
+      <Image
+        source={require('../../assets/images/LogoSun.png')}
+        style={{ width: 120, height: 40, resizeMode: 'contain' }}
+      />
+    ),
+  }}
+/>
         <Stack.Screen
           name="Detail" component={DetailScreen} options={{ title: 'DETAIL', headerLeft: () => null}}
         />
@@ -155,13 +176,18 @@ export default function App() {
   );
 }
 
-// ─── Styles ──────────────────────────────────────────────────────────────────
+//Styles
 const styles = StyleSheet.create({
+  mainDesc: {
+  fontSize: 12,
+  color: '#ff8e00',
+  letterSpacing: 0.5,
+},
   centered: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
     padding: 24,
   },
   metaText: {
@@ -173,7 +199,7 @@ const styles = StyleSheet.create({
   },
   errorBox: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: '#ff8e00',
     borderStyle: 'dashed',
     padding: 20,
     width: '100%',
@@ -192,31 +218,31 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   headerBlock: {
     paddingHorizontal: 20,
     paddingTop: 20,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#000',
+    borderBottomColor: '#ffedd4',
   },
   label: {
     fontSize: 11,
-    color: '#999',
+    color: '#ff8e00',
     letterSpacing: 1,
     marginBottom: 6,
     textTransform: 'lowercase',
   },
   heading: {
     fontSize: 28,
-    fontWeight: '300',
-    color: '#000',
+    fontWeight: '500',
+    color: '#272945d4',
     letterSpacing: 4,
   },
   subheading: {
     fontSize: 12,
-    color: '#666',
+    color: '#272945d4',
     marginTop: 4,
     letterSpacing: 0.5,
   },
@@ -226,48 +252,49 @@ const styles = StyleSheet.create({
   },
   item: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: '#272945c9',
+    borderRadius: 15,
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   itemLabel: {
     fontSize: 10,
-    color: '#999',
+    color: '#272945',
     letterSpacing: 1.5,
     textTransform: 'uppercase',
     marginBottom: 6,
   },
   itemName: {
     fontSize: 16,
-    fontWeight: '400',
-    color: '#000',
+    fontWeight: '500',
+    color: '#272945',
     marginBottom: 12,
   },
   itemFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderTopWidth: 1,
-    borderTopColor: '#e0e0e0',
+    borderTopWidth: 0.5,
+    borderTopColor: '#272727',
     paddingTop: 10,
   },
   itemPrice: {
     fontSize: 14,
-    color: '#000',
+    color: '#272945',
   },
   itemAction: {
     fontSize: 12,
-    color: '#666',
+    color: '#ff8e00',
     letterSpacing: 0.5,
   },
   detailContainer: {
     flex: 1,
     padding: 24,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   detailCategory: {
     fontSize: 11,
-    color: '#999',
+    color: '#272945',
     letterSpacing: 2,
     textTransform: 'uppercase',
     marginBottom: 8,
@@ -275,55 +302,56 @@ const styles = StyleSheet.create({
   detailName: {
     fontSize: 26,
     fontWeight: '300',
-    color: '#000',
+    color: '#272945',
     letterSpacing: 1,
     marginBottom: 24,
   },
   priceBox: {
-    borderWidth: 1,
-    borderColor: '#000',
+    borderWidth: 0,
+    borderColor: '#272945',
     padding: 16,
     marginBottom: 16,
   },
   priceLabel: {
     fontSize: 10,
-    color: '#999',
+    color: '#272945',
     letterSpacing: 1,
     textTransform: 'uppercase',
     marginBottom: 4,
   },
   detailPrice: {
     fontSize: 20,
-    color: '#000',
+    color: '#272945d4',
     fontWeight: '300',
   },
   descBox: {
-    borderWidth: 1,
+    borderWidth: 0,
     borderStyle: 'dashed',
-    borderColor: '#ccc',
+    borderColor: '#ff8e00',
     padding: 16,
     marginBottom: 32,
   },
   descLabel: {
     fontSize: 10,
-    color: '#999',
+    color: '#272945d4',
     letterSpacing: 1,
     textTransform: 'uppercase',
     marginBottom: 8,
   },
   detailDesc: {
     fontSize: 14,
-    color: '#333',
+    color: '#272945',
     lineHeight: 22,
   },
   backButton: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: '#ff8e00',
+    borderRadius: 15,
     paddingVertical: 14,
     alignItems: 'center',
   },
   backButtonText: {
-    color: '#000',
+    color: '#272945',
     fontSize: 13,
     letterSpacing: 1,
     textTransform: 'lowercase',

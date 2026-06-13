@@ -1,6 +1,7 @@
-import { View, Text, StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TextInput, TouchableOpacity, Image } from 'react-native';
 import { useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Stack } from 'expo-router';
 
 // ─── Profile Screen ───────────────────────────────────────────────────────────
 export default function ProfileScreen() {
@@ -25,8 +26,23 @@ export default function ProfileScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.label}>[ screen ]</Text>
-
+   <Stack.Screen
+  options={{
+    headerShown: true,
+    headerStyle: { backgroundColor: '#ffedd4' },
+    headerTitle: () => (
+      <Image
+        source={require('../../assets/images/LogoSun.png')}
+        style={{ width: 120, height: 40, resizeMode: 'contain' }}
+      />
+    ),
+  }}
+/>
+<View style={{ alignItems: 'center', paddingVertical: 5 }}>
+ <Text style={styles.label}>-------⦿-------</Text>
+<Text style={styles.heading}>PROFILE</Text>
+</View>
+     
       <View style={styles.avatarBox}>
         <Text style={styles.avatar}>?</Text>
       </View>
@@ -76,16 +92,24 @@ export default function ProfileScreen() {
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
 const styles = StyleSheet.create({
+  heading: {
+    fontSize: 12,
+    fontWeight: '400',
+    color: '#272945d4',
+    letterSpacing: 4,
+    paddingBottom: 8,
+    alignItems: 'center',
+  },
   container: {
     flex: 1,
     alignItems: 'center',
     paddingTop: 48,
     paddingHorizontal: 24,
-    backgroundColor: '#fff',
+    backgroundColor: '#ffedd4',
   },
   label: {
     fontSize: 11,
-    color: '#999',
+    color: '#ff8e00',
     letterSpacing: 1,
     marginBottom: 24,
     textTransform: 'lowercase',
