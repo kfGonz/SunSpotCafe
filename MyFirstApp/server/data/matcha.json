@@ -30,8 +30,8 @@
       "category": "Latte",
       "name": "Lyndsay's Spanish Latte",
       "price": 165,
-      "description": "Stone-ground Uji matcha whisked with steamed oat milk. Smooth, earthy, lightly sweet.",
-      "ingredients": ["Uji matcha", "Oat milk", "Honey"]
+      "description": "The bestest coffee to get to lift your spirits up. Blended iced chocolate with milk and light sweetness. Best for hot afternoons.",
+      "ingredients": ["Coffee", "Oat milk", "Honey"]
     },
     {
       "id": 2,
@@ -61,7 +61,7 @@
       "name": "Hojicha Matcha Latte",
       "price": 170,
       "description": "Roasted green tea meets matcha for a nutty, low-caffeine latte.",
-      "ingredients": ["Hojicha", "Matcha", "Steamed milk"]
+      "ingredients": ["Coffee", "Matcha", "Steamed milk"]
     },
     {
       "id": 5,
@@ -78,10 +78,10 @@
       "shopId": 3,
       "shop": "Matcha & Co.",
       "category": "Latte",
-      "name": "Brown Sugar Matcha",
+      "name": "Brown Sugar Moccha",
       "price": 185,
-      "description": "Brown sugar syrup at the bottom, matcha milk on top. Stir before drinking.",
-      "ingredients": ["Matcha", "Brown sugar", "Fresh milk"]
+      "description": "Brown sugar syrup at the bottom, moccha milk on top. Stir before drinking.",
+      "ingredients": ["Moccha", "Brown sugar", "Fresh milk"]
     },
     {
       "id": 7,
